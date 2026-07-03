@@ -1,0 +1,34 @@
+-main ApplicationMain 
+--macro lime._internal.macros.DefineMacro.run()
+--macro haxe.macro.Compiler.addMetadata("@:autoBuild(lime._internal.macros.AssetsMacro.embedBytes())", "haxe.io.Bytes")
+-cp /home/yuri/haxelib/lime/8,3,2/src
+-D lime=8.3.2
+-cp /home/yuri/haxelib/swf/3,4,0/src
+-D swf=3.4.0
+-cp /home/yuri/haxelib/haxeui-openfl/1,7,0
+-D haxeui-openfl=1.7.0
+-D haxeui
+-cp /home/yuri/haxelib/haxeui-core/1,7,0
+-D haxeui-core=1.7.0
+--macro openfl.utils._internal.ExtraParamsMacro.include()
+-cp /home/yuri/haxelib/openfl/9,5,2/src
+-D openfl=9.5.2
+-cp /home/yuri/Documenti/haxe i guess/SwfPlayer/Export/html5/haxe/_generated
+-cp Source
+-D lime-threads
+-D tools=8.3.2
+-D lime-canvas
+-D howlerjs
+-D no-compilation
+-D openfl-html5
+-D lime-webgl
+-D lime-dom
+-D lime-howlerjs
+-D lime-html5
+-D html5
+-D web
+--remap flash:openfl
+swf.exporters.animate.AnimateLibrary
+-js Export/html5/bin/CatAnimPlayer.js
+-cp Export/html5/haxe
+-D html5

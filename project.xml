@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project>
+
+    <window width="0" height="0" resizable="true" background="#FFFFFF" fps="60" />
+    
+    <meta title="CatAnimPlayer" package="com.sample.catanimplayer" version="1.0.0" company="Company Name" />
+    <app main="Main" path="Export" file="CatAnimPlayer" />
+    
+    <source path="Source" />
+    
+    <haxelib name="openfl" />
+    
+    <!-- 1. Add the SWF library -->
+    <haxelib name="swf" />
+    
+	<haxelib name="haxeui-core" />
+    <haxelib name="haxeui-openfl" />
+
+    <!-- 2. Modify this line to exclude the SWF from being processed as a normal file -->
+    <assets path="Source" rename="assets" exclude="*.swf" />
+    
+    <!-- 3. Declare your specific SWF file here (make sure the name matches your file in the Assets folder) -->
+    <library path="Source/catanis.swf" preload="true" />
+
+</project>
