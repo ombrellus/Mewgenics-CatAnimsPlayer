@@ -18,6 +18,8 @@ import haxe.ui.containers.HBox;
 
 class Main extends Sprite {
     
+    var animPart1:MovieClip;
+    var animPart2:MovieClip;
     var myAnimation:MovieClip;
     
     // UI Elements
@@ -35,12 +37,21 @@ class Main extends Sprite {
         
         Toolkit.init();
 
-        myAnimation = Assets.getMovieClip("catanis:CatTest");
-        if (myAnimation == null) return;
+        animPart1 = Assets.getMovieClip("catanis:CatTest");
+        animPart2 = Assets.getMovieClip("catanis2:_Append_CatTest");
         
-        myAnimation.scaleX = 2.0;
-        myAnimation.scaleY = 2.0;
-        addChild(myAnimation);
+        animPart1.scaleX = 2.0;
+        animPart1.scaleY = 2.0;
+        addChild(animPart1);
+
+        animPart2.scaleX = 2.0;
+        animPart2.scaleY = 2.0;
+        addChild(animPart2);
+
+        animPart1.visible = true;
+        animPart2.visible = false;
+
+        myAnimation = animPart1;
 
         // top text thing (Aggiungi coso per la direzione?)
         animVisualName = new Label();
@@ -88,26 +99,10 @@ class Main extends Sprite {
         layoutBox.padding = 5;
         
         var allButtons:Array<Button> = [];
-
-        // Checks for existing animations cuz i don't want to include Front and Back in the list
-        // Tho it breaks non side dependent animations but i think those are just for testing so i don't care rn
-        for (label in myAnimation.currentLabels) {
-            var newAnimName = label.name.substring(0, label.name.length - 1);
-            if(listHasAnim(newAnimName, allButtons)) {
-                continue;
-            }
-            var btn = new Button();
-            btn.text = newAnimName;
-            btn.width = 160;
-            
-            btn.onClick = function(e) {
-                selectBasicAnimation(newAnimName);
-            };
-            
-            layoutBox.addComponent(btn);
-            allButtons.push(btn); 
-        }
         
+        buildButtonsForClip(animPart1, allButtons, layoutBox);
+        buildButtonsForClip(animPart2, allButtons, layoutBox);
+
         scrollMenu.addComponent(layoutBox);
         sidebarContainer.addComponent(scrollMenu);
         addChild(sidebarContainer);
@@ -123,17 +118,50 @@ class Main extends Sprite {
                 }
             }
         };
-
-        selectBasicAnimation("idle");
+        
         stage.addEventListener(Event.RESIZE, onWindowResize);
         onWindowResize(null); 
+
+        selectBasicAnimation("idle",animPart1);
     }
 
     // i mispelled private like 40 times
 
-    private function selectBasicAnimation(anim:String):Void {
 
+
+    // Checks for existing animations cuz i don't want to include Front and Back in the list
+    // Tho it breaks non side dependent animations but i think those are just for testing so i don't care rn
+    private function buildButtonsForClip(targetClip:MovieClip, list:Array<Button>, box:VBox):Void {
+        for (label in targetClip.currentLabels) {
+            var newAnimName:String;
+            if ( StringTools.endsWith(label.name, "F") ||  StringTools.endsWith(label.name, "B"))
+            {
+                newAnimName = label.name.substring(0, label.name.length - 1);
+            }else {
+                newAnimName = label.name;
+            }
+            if(listHasAnim(newAnimName, list)) {
+                continue;
+            }
+            var btn = new Button();
+            btn.text = newAnimName;
+            btn.width = 160;
+            
+            btn.onClick = function(e) {
+                selectBasicAnimation(newAnimName, targetClip);
+            };
+            
+            box.addComponent(btn);
+            list.push(btn); 
+        }
+    }
+
+    private function selectBasicAnimation(anim:String, target:MovieClip):Void {
+        myAnimation.visible = false;
+        target.visible = true;
         animVisualName.text = anim;
+
+        myAnimation = target;
 
         animationSide("F");
     }
@@ -172,6 +200,7 @@ class Main extends Sprite {
 
         var availableWidth = stage.stageWidth - 200;
         var centerX = 200 + (availableWidth / 2);
+        var centerY = stage.stageHeight / 2;
  
         if (animVisualName != null) {
             animVisualName.x = centerX - (animVisualName.width / 2);
@@ -179,9 +208,14 @@ class Main extends Sprite {
         }
 
         // The lil guy i CANNOT get in the fucking center
-        if (myAnimation != null) {
-            myAnimation.x = centerX;
-            myAnimation.y = stage.stageHeight / 2;
+        if (animPart1 != null) {
+            animPart1.x = centerX;
+            animPart1.y = centerY;
+        }
+        
+        if (animPart2 != null) {
+            animPart2.x = centerX;
+            animPart2.y = centerY;
         }
     }
 }

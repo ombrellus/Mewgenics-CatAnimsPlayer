@@ -76,7 +76,8 @@ import sys.FileSystem;
 		var data, manifest, library, bundle;
 
 		Assets.bundlePaths["catanis"] = rootPath + "lib/catanis.zip";
-		data = '{"name":null,"assets":"aoy4:pathy16:assets%2FMain.hxy4:sizei5931y4:typey4:TEXTy2:idR1y7:preloadtgh","rootPath":null,"version":2,"libraryArgs":[],"libraryType":null}';
+		Assets.bundlePaths["catanis2"] = rootPath + "lib/catanis2.zip";
+		data = '{"name":null,"assets":"aoy4:pathy16:assets%2FMain.hxy4:sizei6933y4:typey4:TEXTy2:idR1y7:preloadtgh","rootPath":null,"version":2,"libraryArgs":[],"libraryType":null}';
 		manifest = AssetManifest.parse (data, rootPath);
 		library = AssetLibrary.fromManifest (manifest);
 		Assets.registerLibrary ("default", library);
@@ -85,6 +86,9 @@ import sys.FileSystem;
 		library = Assets.getLibrary ("catanis");
 		if (library != null) preloadLibraries.push (library);
 		else preloadLibraryNames.push ("catanis");
+		library = Assets.getLibrary ("catanis2");
+		if (library != null) preloadLibraries.push (library);
+		else preloadLibraryNames.push ("catanis2");
 		library = Assets.getLibrary ("default");
 		if (library != null) preloadLibraries.push (library);
 		else preloadLibraryNames.push ("default");
@@ -100,6 +104,7 @@ import sys.FileSystem;
 
 @:keep @:bind @:noCompletion #if display private #end class __ASSET__assets_main_hx extends null { }
 @:keep @:bind @:noCompletion #if display private #end class __ASSET__lib_catanis_zip extends null { }
+@:keep @:bind @:noCompletion #if display private #end class __ASSET__lib_catanis2_zip extends null { }
 @:keep @:bind @:noCompletion #if display private #end class __ASSET__manifest_default_json extends null { }
 
 

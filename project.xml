@@ -21,5 +21,6 @@
     
     <!-- 3. Declare your specific SWF file here (make sure the name matches your file in the Assets folder) -->
     <library path="Source/catanis.swf" preload="true" />
+    <library path="Source/catanis2.swf" preload="true" />
 
 </project>

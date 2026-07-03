@@ -35,7 +35,7 @@ class ApplicationMain
 		ManifestResources.init(config);
 		#end
 
-		app.meta["build"] = "28";
+		app.meta["build"] = "5";
 		app.meta["company"] = "Company Name";
 		app.meta["file"] = "CatAnimPlayer";
 		app.meta["name"] = "CatAnimPlayer";
