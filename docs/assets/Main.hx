@@ -16,6 +16,11 @@ import haxe.ui.containers.ScrollView;
 import haxe.ui.containers.VBox;
 import haxe.ui.containers.HBox;       
 
+typedef NameChange = {
+    var frame:Int;
+    var newName:String;
+}
+
 class Main extends Sprite {
     
     var animPart1:MovieClip;
@@ -28,9 +33,15 @@ class Main extends Sprite {
     var sideBox:HBox;              
     var scrollMenu:ScrollView;
     var animVisualName:Label;               
+    var sidelessCheck:Label;               
+    var castPointsLabel:Label;        
+    
+    var framePoints:Array<Int>;
+    var sidelessAnims:Array<String>;
 
     public function new() {
         super();
+        sidelessAnims = [];
         
         stage.scaleMode = StageScaleMode.NO_SCALE;
         stage.align = StageAlign.TOP_LEFT;
@@ -56,10 +67,25 @@ class Main extends Sprite {
         // top text thing (Aggiungi coso per la direzione?)
         animVisualName = new Label();
         animVisualName.text = "No animation selected";
-        animVisualName.customStyle.fontSize = 28; 
+        animVisualName.customStyle.fontSize = 40; 
         animVisualName.customStyle.color = 0x333333; 
         animVisualName.textAlign = TextFormatAlign.CENTER;
         addChild(animVisualName);
+
+        castPointsLabel = new Label();
+        castPointsLabel.text = "";
+        castPointsLabel.customStyle.fontSize = 36; 
+        castPointsLabel.customStyle.color = 0xA51C1C; 
+        castPointsLabel.textAlign = TextFormatAlign.CENTER;
+        addChild(castPointsLabel);
+
+        sidelessCheck = new Label();
+        sidelessCheck.text = "";
+        sidelessCheck.customStyle.fontSize = 34; 
+        sidelessCheck.customStyle.color = 0x505050; 
+        sidelessCheck.textAlign = TextFormatAlign.CENTER;
+        addChild(sidelessCheck);
+
 
         // Side container and children below
         sidebarContainer = new VBox();
@@ -129,6 +155,17 @@ class Main extends Sprite {
 
 
 
+    private function addCastPoint(clip:MovieClip):Void {
+        var currentFrame:Int = clip.currentFrame;
+        if (framePoints.contains(currentFrame)) {
+            return;
+        }
+        framePoints.push(currentFrame);
+        if (framePoints != []){
+            castPointsLabel.text = "Cast points: "+framePoints.length;
+        }
+    }
+
     // Checks for existing animations cuz i don't want to include Front and Back in the list
     // Tho it breaks non side dependent animations but i think those are just for testing so i don't care rn
     private function buildButtonsForClip(targetClip:MovieClip, list:Array<Button>, box:VBox):Void {
@@ -138,6 +175,7 @@ class Main extends Sprite {
             {
                 newAnimName = label.name.substring(0, label.name.length - 1);
             }else {
+                sidelessAnims.push(label.name);
                 newAnimName = label.name;
             }
             if(listHasAnim(newAnimName, list)) {
@@ -157,6 +195,9 @@ class Main extends Sprite {
     }
 
     private function selectBasicAnimation(anim:String, target:MovieClip):Void {
+        castPointsLabel.text = "";
+        framePoints = [];
+        myAnimation.stopAllMovieClips();
         myAnimation.visible = false;
         target.visible = true;
         animVisualName.text = anim;
@@ -177,12 +218,21 @@ class Main extends Sprite {
 
     // maybe it's not the best idea using the text itself but i do not careeeeee, i got things to do
     private function animationSide(side:String):Void {
-        myAnimation.gotoAndStop(animVisualName.text+side);
+        var animName:String = animVisualName.text;
+        if (!sidelessAnims.contains(animName)){
+            animName += side;
+            sidelessCheck.text = "";
+        }else {
+            sidelessCheck.text = "(No sides)";
+        }
+        myAnimation.gotoAndStop(animName);
+
         for (i in 0...myAnimation.numChildren) {
             var child = myAnimation.getChildAt(i);
             if (Std.isOfType(child, MovieClip)) {
                 var nestedClip:MovieClip = cast child;
                 nestedClip.gotoAndPlay(1);
+                Reflect.setField(nestedClip, "castpoint", addCastPoint.bind(nestedClip));
             }
         }
     }
@@ -205,6 +255,10 @@ class Main extends Sprite {
         if (animVisualName != null) {
             animVisualName.x = centerX - (animVisualName.width / 2);
             animVisualName.y = 20;
+            sidelessCheck.x = animVisualName.x;
+            sidelessCheck.y = 70;
+            castPointsLabel.x = animVisualName.x;
+            castPointsLabel.y = stage.stageHeight - 60;
         }
 
         // The lil guy i CANNOT get in the fucking center

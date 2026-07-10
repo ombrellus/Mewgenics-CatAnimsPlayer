@@ -77,7 +77,7 @@ import sys.FileSystem;
 
 		Assets.bundlePaths["catanis"] = rootPath + "lib/catanis.zip";
 		Assets.bundlePaths["catanis2"] = rootPath + "lib/catanis2.zip";
-		data = '{"name":null,"assets":"aoy4:pathy16:assets%2FMain.hxy4:sizei6933y4:typey4:TEXTy2:idR1y7:preloadtgh","rootPath":null,"version":2,"libraryArgs":[],"libraryType":null}';
+		data = '{"name":null,"assets":"aoy4:pathy16:assets%2FMain.hxy4:sizei8729y4:typey4:TEXTy2:idR1y7:preloadtgh","rootPath":null,"version":2,"libraryArgs":[],"libraryType":null}';
 		manifest = AssetManifest.parse (data, rootPath);
 		library = AssetLibrary.fromManifest (manifest);
 		Assets.registerLibrary ("default", library);

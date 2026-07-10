@@ -13,7 +13,7 @@
 --macro openfl.utils._internal.ExtraParamsMacro.include()
 -cp /home/yuri/haxelib/openfl/9,5,2/src
 -D openfl=9.5.2
--cp Export/html5/haxe/_generated
+-cp /home/yuri/Documenti/haxe i guess/SwfPlayer/Export/html5/haxe/_generated
 -cp Source
 -D lime-threads
 -D tools=8.3.2
